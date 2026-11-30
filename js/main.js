@@ -215,23 +215,43 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
-  // Observe each counter group independently (Hero stats + Why Choose Us counters)
-  const counterGroups = document.querySelectorAll('.hero-stats, .why-choose-counters');
-  counterGroups.forEach(group => {
+  // Trigger rolling numbers only when the user scrolls to each counter section
+  let hasUserScrolled = window.scrollY > 10;
+
+  const observeCounterGroup = (group) => {
     const nums = group.querySelectorAll('.stat-number, .counter');
     if (nums.length === 0) return;
 
+    const triggerGroup = () => {
+      nums.forEach(el => rollElement(el));
+    };
+
     const groupObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          nums.forEach(el => rollElement(el));
+        if (entry.isIntersecting && hasUserScrolled) {
+          triggerGroup();
           groupObserver.disconnect();
         }
       });
-    }, { threshold: 0.25 });
+    }, { threshold: 0.3 });
 
     groupObserver.observe(group);
-  });
+
+    // If user scrolls while group is already in view (e.g. hero-stats on desktop), trigger immediately
+    const onFirstScrollCheck = () => {
+      hasUserScrolled = true;
+      const rect = group.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95 && rect.bottom > 0) {
+        triggerGroup();
+        groupObserver.disconnect();
+        window.removeEventListener('scroll', onFirstScrollCheck);
+      }
+    };
+
+    window.addEventListener('scroll', onFirstScrollCheck, { passive: true });
+  };
+
+  document.querySelectorAll('.hero-stats, .why-choose-counters').forEach(observeCounterGroup);
 
 
   /* ------------------------------------------
