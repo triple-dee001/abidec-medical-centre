@@ -382,7 +382,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       // Submit via FormSubmit.co (replace FORM_EMAIL with your Hostinger email)
-      const FORM_EMAIL = 'info@abidecmedicalcentre.com';
+      const FORM_EMAIL = 'info@abidecmedical.com';
       const submitBtn = contactForm.querySelector('button[type="submit"], .submit-btn');
       const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
       if (submitBtn) {
