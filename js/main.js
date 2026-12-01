@@ -409,8 +409,14 @@ document.addEventListener('DOMContentLoaded', () => {
         })
       })
         .then(res => {
-          if (!res.ok) throw new Error('Network response was not ok');
+          if (!res.ok) throw new Error('The form service could not process the request.');
           return res.json();
+        })
+        .then(data => {
+          if (data.success !== 'true' && data.success !== true) {
+            throw new Error(data.message || 'The form service did not accept the request.');
+          }
+          return data;
         })
         .then(() => {
           contactForm.innerHTML = `
@@ -424,14 +430,15 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
           `;
         })
-        .catch(() => {
+        .catch(error => {
+          console.error('Contact form submission failed:', error);
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.innerHTML = originalBtnHtml;
           }
           const fallbackNote = contactForm.querySelector('.error-message');
           if (fallbackNote) {
-            fallbackNote.textContent = 'Unable to send online right now. Please call 0809 863 1560 or email us directly.';
+            fallbackNote.textContent = error.message || 'Unable to send online right now. Please call 0809 863 1560 or email us directly.';
           }
         });
     });
