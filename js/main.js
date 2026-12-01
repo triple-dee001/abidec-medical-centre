@@ -1,5 +1,5 @@
 /* ============================================
-   Abidec Medical Centre - Main JavaScript
+   ABIDEC Medical Centre - Main JavaScript
    Clean, modern vanilla JS (ES6+)
    ============================================ */
 
@@ -404,7 +404,7 @@ document.addEventListener('DOMContentLoaded', () => {
           email: email.trim(),
           service,
           message: message.trim(),
-          _subject: `New Appointment / Inquiry from ${name.trim()} - Abidec Medical Centre`,
+          _subject: `New Appointment / Inquiry from ${name.trim()} - ABIDEC Medical Centre`,
           _template: 'table'
         })
       })
@@ -420,7 +420,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <polyline points="22 4 12 14.01 9 11.01"/>
               </svg>
               <h3>Appointment Request Received</h3>
-              <p>Thank you, ${name.trim()}. Our front desk at Abidec Medical Centre will contact you shortly.</p>
+              <p>Thank you, ${name.trim()}. Our front desk at ABIDEC Medical Centre will contact you shortly.</p>
             </div>
           `;
         })
